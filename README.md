@@ -1,18 +1,16 @@
-# ドラム独立練習トレーナー（PWA）
+# ドラム練習トレーナー v2
 
-自宅でのエアドラムとスタジオ練習用。HTML / CSS / JavaScriptのみで動作し、外部音源・外部サービス・API料金は不要です。
+自宅のエアドラム／スタジオ両対応のオフラインPWA。
 
-## 公開
-1. GitHubで新しい **Public** リポジトリ `drum-independence-trainer` を作る。
-2. このZIPを展開し、中の `index.html`, `manifest.webmanifest`, `service-worker.js`, `icons/` をリポジトリの **ルート** にアップロード。
-3. Settings → Pages → Build and deployment → Deploy from a branch → `main` / `/ (root)` → Save。
-4. 公開された `https://<ユーザー名>.github.io/drum-independence-trainer/` をAndroid Chromeで開き、メニュー → アプリをインストール。
+## 追加機能
+- 曲別プリセット：SPARK、GLORIA、フレンズ、揺れる想い、Burn
+- 4/4、3/4、2/4、6/8 の拍子切替
+- ハイハット4分・8分・なしの切替
+- 8種類の独立・ビート・フィル復帰練習
+- BPM40〜220、曲の目安へのジャンプ
+- 端末内設定保存、オフラインキャッシュ更新
 
-## オフラインの確認
-オンラインでPWAを一度起動した後、機内モードで再起動して音が鳴ることを確認する。初回インストールは通信が必要。
+曲のBPMは参考値で、収録するリズムは原曲の正確な採譜ではありません。6/8のBPMは8分音符を基準にしています。
 
-## 更新
-新機能追加時は `index.html` 等を更新し、キャッシュ更新が必要なときは `service-worker.js` の `CACHE` を `drum-trainer-v2` などに変更する。更新後、再度オンラインで開いて読み込み直す。
-
-## 注意
-PWAのService WorkerはHTTPSの公開URLで動作します。ダウンロードしたローカルHTMLファイルではPWAインストール／オフラインキャッシュは動作しません。音声再生にはユーザーのタップが必要です。Bluetoothでは遅延が発生することがあります。
+## GitHubで更新する方法
+GitHubのリポジトリで「Add file / Upload files」からこの6ファイルをアップロードし、既存ファイルの上書きを確認してCommit changes。公開済みGitHub Pagesへ反映されます。端末側ではオンラインでアプリを一度開き直してください。
